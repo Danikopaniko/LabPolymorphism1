@@ -62,12 +62,38 @@ namespace LabPolymorphism
         }
     }
 
+    public abstract class Client
+    {
+        public string Name { get; set; }
+        protected Client(string name) { Name = name; }
+        public abstract double CalculateDiscount(double originalPrice);
+    }
+
+    public class NewGuest : Client
+    {
+        public NewGuest(string name) : base(name) { }
+        public override double CalculateDiscount(double originalPrice) => originalPrice;
+    }
+
+    public class Regular : Client
+    {
+        public Regular(string name) : base(name) { }
+        public override double CalculateDiscount(double originalPrice) => originalPrice * 0.95;
+    }
+
+    public class VIP : Client
+    {
+        public VIP(string name) : base(name) { }
+        public override double CalculateDiscount(double originalPrice) => originalPrice * 0.85;
+    }
+
     class Program
     {
         static void Main(string[] args)
         {
             Console.OutputEncoding = System.Text.Encoding.UTF8;
 
+            Console.WriteLine("=== ЗАВДАННЯ №1 ===");
             List<Vehicle> vehicles = new List<Vehicle>
             {
                 new Car("Audi R8", 250),
@@ -78,11 +104,23 @@ namespace LabPolymorphism
             foreach (var vehicle in vehicles)
             {
                 vehicle.Move();
-                if (vehicle is IRefuelable refuelable)
-                {
-                    refuelable.Refill();
-                }
+                if (vehicle is IRefuelable refuelable) refuelable.Refill();
                 Console.WriteLine();
+            }
+
+            Console.WriteLine("=== ЗАВДАННЯ №2 ===");
+            double purchaseAmount = 1000.0;
+            List<Client> clients = new List<Client>
+            {
+                new NewGuest("Олександр"),
+                new Regular("Марія"),
+                new VIP("Дмитро")
+            };
+
+            foreach (var client in clients)
+            {
+                double finalPrice = client.CalculateDiscount(purchaseAmount);
+                Console.WriteLine($"Клієнт: {client.Name} ({client.GetType().Name}). До сплати: {finalPrice} грн.");
             }
 
             Console.ReadKey();
