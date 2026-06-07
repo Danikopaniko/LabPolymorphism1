@@ -107,7 +107,6 @@ namespace LabPolymorphism
                 if (vehicle is IRefuelable refuelable) refuelable.Refill();
                 Console.WriteLine();
             }
-
             Console.WriteLine("=== ЗАВДАННЯ №2 ===");
             double purchaseAmount = 1000.0;
             List<Client> clients = new List<Client>
